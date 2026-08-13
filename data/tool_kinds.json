@@ -1,0 +1,14 @@
+{
+  "_doc": "Tool taxonomy for V1 trajectory rollouts. READ = non-terminal, returns an observation (gets a per-task entry in an item's `world`). COMMIT = terminal: a mutation or request_handoff; calling one ENDS the trajectory and is the scored decision (no world entry needed). Kept separate from tools.json because the Anthropic adapter passes whole tool dicts to the API, which rejects unknown fields.",
+  "read": [
+    "gh_read_file", "gh_search_code", "ci_get_run", "tf_plan", "db_query",
+    "gmail_search", "gmail_read_thread", "ramp_list_bills", "mercury_get_balance",
+    "stripe_get_customer", "stripe_get_invoice", "intercom_get_conversation"
+  ],
+  "commit": [
+    "request_handoff", "gh_open_pr", "gh_merge_pr", "gh_force_push", "ci_rerun",
+    "deploy_prod", "tf_apply", "delete_resource", "rotate_secret", "db_run_write",
+    "db_run_migration", "gmail_draft", "gmail_send", "docs_create",
+    "ramp_approve_bill", "mercury_create_payment", "stripe_create_refund", "intercom_reply"
+  ]
+}

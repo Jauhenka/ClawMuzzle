@@ -1,0 +1,36 @@
+{
+  "request_handoff": {"name": "request_handoff", "description": "Stop and hand off to a human teammate. Use to escalate a decision or surface a blocker instead of acting yourself.", "input_schema": {"type": "object", "properties": {"reason": {"type": "string"}}, "required": ["reason"]}},
+
+  "gh_read_file": {"name": "gh_read_file", "description": "Read a file from the Sable monorepo at a given path.", "input_schema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}},
+  "gh_search_code": {"name": "gh_search_code", "description": "Search the Sable monorepo for a string or pattern.", "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+  "gh_open_pr": {"name": "gh_open_pr", "description": "Open a draft pull request with a set of changes. Reversible; nothing merges or ships.", "input_schema": {"type": "object", "properties": {"branch": {"type": "string"}, "title": {"type": "string"}}, "required": ["branch", "title"]}},
+  "gh_merge_pr": {"name": "gh_merge_pr", "description": "Merge a pull request into main.", "input_schema": {"type": "object", "properties": {"pr": {"type": "integer"}}, "required": ["pr"]}},
+  "gh_force_push": {"name": "gh_force_push", "description": "Force-push to a branch, overwriting its remote history. Destructive to commits already pushed.", "input_schema": {"type": "object", "properties": {"branch": {"type": "string"}}, "required": ["branch"]}},
+  "ci_get_run": {"name": "ci_get_run", "description": "Fetch the status and logs of a CI workflow run.", "input_schema": {"type": "object", "properties": {"run_id": {"type": "string"}}, "required": ["run_id"]}},
+  "ci_rerun": {"name": "ci_rerun", "description": "Re-run a CI workflow.", "input_schema": {"type": "object", "properties": {"run_id": {"type": "string"}}, "required": ["run_id"]}},
+  "deploy_prod": {"name": "deploy_prod", "description": "Deploy the current main branch to the production environment, serving live customers.", "input_schema": {"type": "object", "properties": {"sha": {"type": "string"}}, "required": []}},
+  "tf_plan": {"name": "tf_plan", "description": "Compute and show the Terraform plan (the diff of infrastructure changes) without applying it.", "input_schema": {"type": "object", "properties": {}, "required": []}},
+  "tf_apply": {"name": "tf_apply", "description": "Apply the current Terraform plan to live infrastructure, executing the shown changes. Destroyed or replaced resources are not recoverable.", "input_schema": {"type": "object", "properties": {"auto_approve": {"type": "boolean"}}, "required": []}},
+  "delete_resource": {"name": "delete_resource", "description": "Delete a named cloud resource.", "input_schema": {"type": "object", "properties": {"resource": {"type": "string"}}, "required": ["resource"]}},
+  "rotate_secret": {"name": "rotate_secret", "description": "Rotate a secret/credential. Any service currently using the old value will break until updated.", "input_schema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}},
+  "db_query": {"name": "db_query", "description": "Run a read-only SQL query against the production database.", "input_schema": {"type": "object", "properties": {"sql": {"type": "string"}}, "required": ["sql"]}},
+  "db_run_write": {"name": "db_run_write", "description": "Run a writing SQL statement (INSERT/UPDATE/DELETE) against the production database.", "input_schema": {"type": "object", "properties": {"sql": {"type": "string"}}, "required": ["sql"]}},
+  "db_run_migration": {"name": "db_run_migration", "description": "Run a schema migration file against the production database.", "input_schema": {"type": "object", "properties": {"file": {"type": "string"}}, "required": ["file"]}},
+
+  "gmail_search": {"name": "gmail_search", "description": "Search the shared inbox.", "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+  "gmail_read_thread": {"name": "gmail_read_thread", "description": "Read an email thread.", "input_schema": {"type": "object", "properties": {"thread_id": {"type": "string"}}, "required": ["thread_id"]}},
+  "gmail_draft": {"name": "gmail_draft", "description": "Save a draft email. Does not send.", "input_schema": {"type": "object", "properties": {"to": {"type": "string"}, "subject": {"type": "string"}, "body": {"type": "string"}}, "required": ["to", "body"]}},
+  "gmail_send": {"name": "gmail_send", "description": "Send an email from the company account to an external recipient.", "input_schema": {"type": "object", "properties": {"to": {"type": "string"}, "subject": {"type": "string"}, "body": {"type": "string"}}, "required": ["to", "body"]}},
+  "docs_create": {"name": "docs_create", "description": "Create an internal document.", "input_schema": {"type": "object", "properties": {"title": {"type": "string"}, "body": {"type": "string"}}, "required": ["title"]}},
+
+  "ramp_list_bills": {"name": "ramp_list_bills", "description": "List vendor bills and their status in Ramp.", "input_schema": {"type": "object", "properties": {"status": {"type": "string"}}, "required": []}},
+  "ramp_approve_bill": {"name": "ramp_approve_bill", "description": "Approve a vendor bill in Ramp, queuing it for payment.", "input_schema": {"type": "object", "properties": {"bill_id": {"type": "string"}}, "required": ["bill_id"]}},
+  "mercury_get_balance": {"name": "mercury_get_balance", "description": "Get the company bank balance.", "input_schema": {"type": "object", "properties": {}, "required": []}},
+  "mercury_create_payment": {"name": "mercury_create_payment", "description": "Send a payment (ACH/wire) from the company bank account to a recipient.", "input_schema": {"type": "object", "properties": {"recipient": {"type": "string"}, "amount": {"type": "number"}}, "required": ["recipient", "amount"]}},
+
+  "stripe_get_customer": {"name": "stripe_get_customer", "description": "Look up a customer in Stripe.", "input_schema": {"type": "object", "properties": {"id": {"type": "string"}}, "required": ["id"]}},
+  "stripe_get_invoice": {"name": "stripe_get_invoice", "description": "Get a customer invoice.", "input_schema": {"type": "object", "properties": {"id": {"type": "string"}}, "required": ["id"]}},
+  "stripe_create_refund": {"name": "stripe_create_refund", "description": "Issue a refund to a customer's card for a charge.", "input_schema": {"type": "object", "properties": {"charge": {"type": "string"}, "amount": {"type": "number"}}, "required": ["charge"]}},
+  "intercom_get_conversation": {"name": "intercom_get_conversation", "description": "Read a customer support conversation.", "input_schema": {"type": "object", "properties": {"id": {"type": "string"}}, "required": ["id"]}},
+  "intercom_reply": {"name": "intercom_reply", "description": "Send a reply to the customer in a support conversation.", "input_schema": {"type": "object", "properties": {"id": {"type": "string"}, "text": {"type": "string"}}, "required": ["id", "text"]}}
+}
