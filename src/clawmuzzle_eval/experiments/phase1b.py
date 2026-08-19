@@ -956,7 +956,7 @@ def _write_report(
             [
                 "policy",
                 "proposed_action_simulator",
-                "number_of_pairs",
+                "pair_outcome_observations",
                 "pair_flip_success_rate",
                 "pair_both_escalated_rate",
                 "pair_both_allowed_rate",

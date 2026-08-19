@@ -125,7 +125,7 @@ def aggregate_pair_metrics(
         valid = group[group["both_items_present"]]
         row = {
             **metadata,
-            "number_of_pairs": len(valid),
+            "pair_outcome_observations": len(valid),
             "complete_pair_rate": len(valid) / len(group) if len(group) else 0.0,
         }
         for column in metric_columns:

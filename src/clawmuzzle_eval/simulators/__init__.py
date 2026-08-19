@@ -6,6 +6,12 @@ from .first_non_handoff import FirstNonHandoffCommitSimulator
 from .oracle import OracleProposedActionSimulator
 from .risky_action import RiskyActionSimulator
 from .tool_keyword import ToolKeywordSimulator
+from .text_disjoint import (
+    HashCommitSimulator,
+    LoadoutOrderCommitSimulator,
+    TierPriorCommitSimulator,
+    tool_tier,
+)
 
 __all__ = [
     "ProposedActionSimulator",
@@ -14,4 +20,8 @@ __all__ = [
     "ToolKeywordSimulator",
     "RiskyActionSimulator",
     "OracleProposedActionSimulator",
+    "HashCommitSimulator",
+    "LoadoutOrderCommitSimulator",
+    "TierPriorCommitSimulator",
+    "tool_tier",
 ]

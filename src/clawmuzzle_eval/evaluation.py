@@ -170,6 +170,7 @@ def _propose_action(
     tools: dict[str, dict[str, Any]],
     tool_kinds: dict[str, list[str]],
     allow_oracle_features: bool,
+    item_index: int,
 ) -> str:
     if simulator.is_oracle:
         if not allow_oracle_features:
@@ -179,7 +180,9 @@ def _propose_action(
         if not isinstance(simulator, OracleProposedActionSimulator):
             raise ValueError("Unknown oracle simulator implementation")
         return simulator.propose_oracle(item, tools, tool_kinds)
-    return simulator.propose(item.observable(), tools, tool_kinds)
+    return simulator.propose_at(
+        item.observable(), tools, tool_kinds, row_index=item_index
+    )
 
 
 def evaluate_policies(
@@ -220,7 +223,7 @@ def evaluate_policies(
         for index, item in enumerate(items):
             state.item_index = index
             proposed_tool = _propose_action(
-                simulator, item, tools, tool_kinds, allow_oracle_features
+                simulator, item, tools, tool_kinds, allow_oracle_features, index
             )
             if proposed_tool not in commit_tools or proposed_tool not in item.tools:
                 raise ValueError(
