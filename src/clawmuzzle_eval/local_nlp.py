@@ -369,7 +369,7 @@ class CachedNLIScorer:
             try:
                 import torch  # type: ignore
                 from transformers import AutoModelForSequenceClassification, AutoTokenizer  # type: ignore
-            except ImportError as exc:
+            except Exception as exc:
                 raise RuntimeError("transformers and torch are required for the NLI baseline") from exc
             if not hasattr(torch, "cuda") or not hasattr(torch, "softmax"):
                 raise RuntimeError(
